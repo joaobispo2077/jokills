@@ -4,6 +4,7 @@ description: Review or prepare a Harness pipeline run, diff, or approval. Use fo
 metadata:
   author: joaobispo2077
   author-url: https://github.com/joaobispo2077
+  version: "1.0.0"
 ---
 
 # Harness Pipelines

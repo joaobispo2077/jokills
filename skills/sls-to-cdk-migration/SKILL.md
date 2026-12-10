@@ -4,6 +4,7 @@ description: Plan, implement, or audit an in-place migration from Serverless Fra
 metadata:
   author: joaobispo2077
   author-url: https://github.com/joaobispo2077
+  version: "1.0.0"
 ---
 
 # Serverless to CDK Migration
