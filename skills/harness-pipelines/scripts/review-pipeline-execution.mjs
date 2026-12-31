@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 
 const requiredTargetFields = ['execution', 'revision', 'environment']
-const optionalTargetFields = ['project', 'pipeline', 'service', 'infrastructure', 'attempt']
+const presetFields = ['account', 'organization', 'project', 'pipeline', 'environment', 'service', 'infrastructure']
+const optionalTargetFields = [...presetFields.filter(field => field !== 'environment'), 'attempt']
+const selectors = ['gate', 'diff', 'deploy']
 const targetFields = [...requiredTargetFields, ...optionalTargetFields]
 const changeFields = ['additions', 'updates', 'removals', 'replacements']
 
@@ -21,6 +23,22 @@ function isTarget(value) {
 
 function isStep(value) {
   return isRecord(value) && isLabel(value.stage) && isLabel(value.step)
+}
+
+function onlyKeys(value, fields) {
+  return isRecord(value) && Object.keys(value).every(key => fields.includes(key))
+}
+
+function isPreset(value) {
+  return onlyKeys(value, ['target', ...selectors])
+    && onlyKeys(value.target, presetFields)
+    && presetFields.every(field => isLabel(value.target[field]))
+    && selectors.every(key => isStep(value[key]) && onlyKeys(value[key], ['stage', 'step']))
+}
+
+function readJson(path) {
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(path))
+  return JSON.parse(text)
 }
 
 function matchesStep(evidence, target, step) {
@@ -74,22 +92,43 @@ function reviewDeploy(deploy, expected) {
 }
 
 function main(args) {
-  if (args.length !== 1) {
-    console.error('Usage: node review-run.mjs <evidence.json>')
+  const check = args[0] === '--check-preset' && args.length === 2
+  const reuse = args[0] === '--preset' && args.length === 3
+  if (!check && !reuse && (args.length !== 1 || args[0].startsWith('--'))) {
+    console.error('Usage: node review-pipeline-execution.mjs [--preset <preset.json>] <evidence.json>')
+    console.error('       node review-pipeline-execution.mjs --check-preset <preset.json>')
     return 2
   }
 
   let input
+  let preset
   try {
-    const evidence = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(args[0]))
-    input = JSON.parse(evidence)
+    if (check || reuse) {
+      preset = readJson(args[1])
+      if (!isPreset(preset)) {
+        console.error('Invalid preset. Check the target fields and step selectors.')
+        return 2
+      }
+      if (check) {
+        console.log('Preset structure valid.')
+        return 0
+      }
+    }
+    input = readJson(reuse ? args[2] : args[0])
   } catch {
-    console.error('Could not read a UTF-8 JSON evidence file.')
+    console.error('Could not read a UTF-8 JSON input file.')
     return 2
   }
 
-  const expected = input?.expected
-  if (!isRecord(expected) || !isTarget(expected.target) || !['gate', 'diff', 'deploy'].every(kind => isStep(expected[kind]))) {
+  let expected = input?.expected
+  if (reuse) {
+    if (!onlyKeys(expected, ['target']) || !onlyKeys(expected.target, ['execution', 'revision', 'attempt'])) {
+      console.error('With a preset, supply only execution, revision and optional attempt in expected.target.')
+      return 2
+    }
+    expected = { ...preset, target: { ...preset.target, ...expected.target } }
+  }
+  if (!isRecord(expected) || !isTarget(expected.target) || !selectors.every(kind => isStep(expected[kind]))) {
     console.error('Expected a target and stage and step selectors for gate, diff, and deploy.')
     return 2
   }

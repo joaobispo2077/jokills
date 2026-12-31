@@ -14,9 +14,11 @@ Use this form locally. Replace each placeholder with verified evidence from the 
 
 ## Offline reviewer
 
-Use `node scripts/review-run.mjs evidence.json` from the skill directory. Keep real evidence files in the approved local working area. Copy only the verified fields from the run and steps. The reviewer reads the file and outputs states, fixed reason codes, and matched diff counts. A processed file exits with code 0. Missing arguments, unreadable or invalid JSON, or an invalid `expected` record exit with code 2.
+Use `node scripts/review-pipeline-execution.mjs evidence.json` from the skill directory. Keep real evidence files in the approved local working area. Copy only the verified fields from the run and steps. The reviewer reads the file and outputs states, fixed reason codes, and matched diff counts. A processed file exits with code 0. Missing arguments, unreadable or invalid JSON, or an invalid `expected` record exit with code 2.
 
-`expected.target` requires nonempty strings for `execution`, `revision`, and `environment`. Include `project`, `pipeline`, `service`, `infrastructure`, and `attempt` when they are needed to identify the target or distinguish a retry. Use the same fields and values in observed targets. `expected.gate`, `expected.diff`, and `expected.deploy` are independent stage and step selectors, so they can point to different stages. Observed evidence for each selector is optional and must carry its own resolved `target`, `stage`, and `step` to match. The counts in `diff.changes` must all be nonnegative integers.
+For a saved mapping, follow the [private preset workflow](discover-pipeline.md). The example below works without a preset.
+
+`expected.target` requires nonempty strings for `execution`, `revision`, and `environment`. Include `account`, `organization`, `project`, `pipeline`, `service`, `infrastructure`, and `attempt` when they are needed to identify the target or distinguish a retry. Record these fields independently on each observed target. `expected.gate`, `expected.diff`, and `expected.deploy` are independent stage and step selectors, so they can point to different stages. Observed evidence for each selector is optional and must carry its own resolved `target`, `stage`, and `step` to match. The counts in `diff.changes` must all be nonnegative integers.
 
 Normalize status from observed steps. Use `waiting` for a pending gate, `completed` for a completed diff, `succeeded` for a successful deploy step, and `skipped` for a skipped deploy step. Other states cannot establish a waiting gate, completed diff, or verified deploy. The whole pipeline status has no effect on deployment verification.
 

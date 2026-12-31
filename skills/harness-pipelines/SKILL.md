@@ -1,6 +1,6 @@
 ---
 name: harness-pipelines
-description: Review or prepare a Harness pipeline run, diff, or approval. Use for deployment target checks, waiting gates, failed runs, or confirmation that the intended environment actually deployed.
+description: Explore a Harness pipeline, create a private review preset, or review a run, diff, approval, or deployment. Use for target checks, waiting gates, failed runs, or confirmation that a deploy step ran.
 metadata:
   author: joaobispo2077
   author-url: https://github.com/joaobispo2077
@@ -11,7 +11,9 @@ metadata:
 
 Use the target repository's configured Harness UI, API client, or approved tooling. Start with read-only inspection. Keep pipeline configuration changes outside the scope of a run review.
 
-Use the [run review form](references/run-review.md) to record evidence for a deployment or approval decision. For an infrastructure run with evidence in a local JSON file, the [offline reviewer](scripts/review-run.mjs) checks the target and step matches and returns a summary without including internal identifiers. Read the form for the input format and example.
+For first-time setup, follow [Discover a pipeline](references/discover-pipeline.md). Map the user's own target and steps, confirm the selection, and build a private local preset on request. Recheck the mapping before reuse. A preset carries no run evidence or permission to act.
+
+Use the [run review form](references/run-review.md) to record evidence for a deployment or approval decision. For an infrastructure run with evidence in a local JSON file, the [offline reviewer](scripts/review-pipeline-execution.mjs) checks the target and step matches and returns a summary without including internal identifiers. Read the form for the input format and example.
 
 ## Establish the run and target
 
