@@ -11,7 +11,7 @@ metadata:
 
 The target is to update an existing CloudFormation stack in place. If the work needs to move a resource to another stack or bring an unmanaged resource under CloudFormation, define that as a separate resource migration and verify its procedure independently.
 
-Use the [migration review worksheet](references/migration-review.md) for the ownership ledger and deployment evidence. Its optional offline helper compares resource definitions and contracts in two CloudFormation JSON templates and prints aggregate counts.
+Use the [migration review worksheet](references/migration-review.md) for the ownership ledger and deployment evidence. The [offline comparator](scripts/compare-cloudformation-templates.mjs) compares resource definitions and contracts in two CloudFormation JSON templates and prints aggregate counts.
 
 ## Establish the baseline and ownership
 
@@ -23,7 +23,7 @@ Use the [migration review worksheet](references/migration-review.md) for the own
 
 - Adopt resources into the same stack, account, and region. Retain existing logical IDs, resource types, and properties that determine physical identity or replacement behavior. Preserve existing names, parameters, outputs, and exports that callers rely on.
 - Use `CfnInclude` with logical IDs preserved, or compatible L1 constructs with explicit logical IDs where needed. Read the synthesized template to confirm the result. A matching physical name alone cannot establish that an existing resource will be updated in place.
-- Reference externally owned resources through verified identifiers or exports. For example, a fictional `SharedApi` owned elsewhere can be referenced while the existing stack retains ownership of its own API integration. Confirm the intended boundary before creating, modifying, or retiring either resource.
+- Reference externally owned resources through verified identifiers or exports. For example, a gallery can read from a shared image archive while owning its own thumbnail bucket. Confirm the intended boundary before creating, modifying, or retiring either resource.
 
 ## Verify the migration
 
@@ -31,6 +31,6 @@ Use the [migration review worksheet](references/migration-review.md) for the own
 2. Review an authorized CloudFormation change set for the intended stack and target. Check type, replacement behavior, removals, and additions. Any replacement of an adopt-in-place resource, any unplanned removal or replacement, and any unresolved conditional replacement block readiness. Check nested stack changes separately when applicable.
 3. Keep implementation review and deployment verification distinct. Record the outcome of baseline comparison and diff review. After an authorized deployment, confirm the correct target, individual deploy-step result, retained physical identities, and relevant smoke checks. An unavailable check remains unverified.
 
-Use synthetic rows in any public example. For instance, an owned `WorkQueue` can be adopted under the same logical ID, while a separate stack's `SharedApi` is referenced. Keep raw templates, stack metadata, diffs, and deployment logs outside public artifacts.
+Use synthetic rows in any public example. Keep raw templates, stack metadata, diffs, and deployment logs outside public artifacts.
 
 [CDK template inclusion](https://docs.aws.amazon.com/cdk/v2/guide/use-cfn-template.html) · [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)

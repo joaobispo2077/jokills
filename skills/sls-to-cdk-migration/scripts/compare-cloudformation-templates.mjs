@@ -64,7 +64,7 @@ function compare(baseline, candidate) {
 
 const paths = process.argv.slice(2);
 if (paths.length !== 2) {
-  process.stderr.write('Usage: node compare-templates.mjs <baseline.json> <synthesized.json>\n');
+  process.stderr.write('Usage: node compare-cloudformation-templates.mjs <baseline.json> <synthesized.json>\n');
   process.exitCode = 2;
 } else {
   try {
