@@ -11,12 +11,12 @@ metadata:
 
 Use the repository's commit, changelog, and release conventions. The three modes are commit planning, changelog, and release planning. When the request is open-ended, prepare the relevant drafts and describe what still needs a decision before changing Git state.
 
-Use the [worked example](references/commit-release-example.md) to see how a change, its focused test, and its release note fit together.
+Use the [staging examples](references/logical-commit-groups.md) for a mixed working tree or an approval checkpoint. Use the [release example](references/commit-release-example.md) to turn a fix into a changelog entry and version proposal.
 
 ## Commit planning
 
 - Inspect the current branch, staged and unstaged diffs, and recent commit subjects. Identify unrelated work and preserve existing staging unless the user authorizes regrouping. Keep the current branch unless the user explicitly requests a branch change.
-- Group by behavior and dependency so each commit can be reviewed and reverted as a unit. Keep the focused test or lockfile with the change that needs it. When a file spans groups, identify the exact hunks and verify the staged diff before each commit.
+- Group by functional responsibility. Separate documentation, test setup, tests, features, refactors, infrastructure, and cleanup when each can stand alone. Keep required dependencies together. When a file spans groups, identify the exact hunks and verify the staged diff before each commit.
 - Propose each group's files or hunks, its intent, and a Conventional Commit subject such as `fix(export): preserve headers for empty results`. Follow project conventions for scopes, breaking-change notices, and trailers. Exclude confidential material from commit content and metadata.
 - If the user requests commits, verify the index contains only the intended group before each commit. If unrelated changes are already staged, resolve how to preserve that staging before committing. Confirm the resulting commits and remaining changes. Keep pushes, tags, and history rewrites within the user's explicit authorization.
 
