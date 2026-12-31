@@ -4,7 +4,7 @@ description: Plan atomic Conventional Commits, draft a user-facing changelog, or
 metadata:
   author: joaobispo2077
   author-url: https://github.com/joaobispo2077
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Commit Changelog

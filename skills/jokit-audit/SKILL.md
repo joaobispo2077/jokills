@@ -4,7 +4,7 @@ description: Audit an implemented feature against its agreed spec, plan, and tas
 metadata:
   author: joaobispo2077
   author-url: https://github.com/joaobispo2077
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Jokit Audit

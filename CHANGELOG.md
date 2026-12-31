@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Check an agent's six basic tools with the [Zero Kit prompt](prompts/zero-kit.md).
