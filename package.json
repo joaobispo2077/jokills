@@ -1,0 +1,21 @@
+{
+  "name": "jokills",
+  "private": true,
+  "engines": {
+    "node": ">=24.10.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "node scripts/package.mjs",
+    "check": "npm test && npm run package",
+    "release:plan": "node scripts/version.mjs",
+    "release:prepare": "node scripts/version.mjs --write"
+  },
+  "devDependencies": {
+    "@semantic-release/commit-analyzer": "13.0.1",
+    "@semantic-release/github": "12.0.11",
+    "fflate": "0.8.4",
+    "semantic-release": "25.0.9",
+    "semver": "7.7.4"
+  }
+}

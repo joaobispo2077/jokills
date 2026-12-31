@@ -1,3 +1,5 @@
 /specs/
 /.specify/
 /.agents/
+/node_modules/
+/dist/
