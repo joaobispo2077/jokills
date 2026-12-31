@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- Check an agent's six basic tools with the [Zero Kit prompt](prompts/zero-kit.md).
+- Explore a Harness pipeline and create a private review preset for one deployment target.
+- Plan separate commits for mixed changes with examples of hunk selection, approval, and commit order.
+- Prepare all four skills at one semantic version and verify the release ZIP with `SHA256SUMS`.
+
+### Changed
+
+- Run Harness reviews with `review-pipeline-execution.mjs` and compare CloudFormation templates with `compare-cloudformation-templates.mjs`. The migration worksheet now includes a runnable gallery example that catches a renamed bucket.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

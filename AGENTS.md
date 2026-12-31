@@ -8,6 +8,12 @@ Never use em dashes anywhere in this repository, including documentation, skill 
 
 Prefix shell commands with `rtk`. Use `rtk proxy <command>` when you need unfiltered output.
 
+## Releases
+
+Use Conventional Commits for commits and pull request titles. Use `fix` or `perf` for patches, `feat` for features, and a `BREAKING CHANGE: description` footer for incompatible changes. Preserve the intended type and footer when squashing.
+
+Keep the four public skills on one version. Record user-visible changes under `Unreleased`. Follow the [release workflow](docs/releases.md) to prepare versions and review the exact files, notes, and Git metadata before publication. Only promote a tested commit from `main` to `release` with explicit authorization. Let semantic-release create future tags.
+
 <!-- ai-memory:start -->
 ## Long-term memory (ai-memory)
 

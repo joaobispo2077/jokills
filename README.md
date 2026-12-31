@@ -6,9 +6,9 @@ Agent skills I build and tools I use day to day.
 
 **jokit-audit** checks an implementation against its spec, plan, and tasks, then reports severity, evidence, and fixes. I built it on GitHub Spec Kit and adapted the visual format from Aris’s audit command. [Skill source](skills/jokit-audit/SKILL.md) · [Aris’s audit format](https://github.com/madebyaris/spec-kit-command-cursor/blob/main/.cursor/commands/audit.md#phase-4-generate-report) · [@joaobispo2077](https://github.com/joaobispo2077)
 
-Install the complete skill folders in [Claude Code, Codex, or Cursor](docs/install-skills.md).
+Install the complete skill folders in [Claude Code, Codex, or Cursor](docs/install-skills.md). [Changelog](CHANGELOG.md) · [Release workflow](docs/releases.md)
 
-- **Harness Pipelines** checks deployment targets, diffs, and approval gates, then verifies the actual deploy step. [Skill](skills/harness-pipelines/SKILL.md)
+- **Harness Pipelines** helps you [build a private review preset](skills/harness-pipelines/references/discover-pipeline.md) and check diffs, approvals, and deploy steps. [Skill](skills/harness-pipelines/SKILL.md)
 - **Serverless to CDK** plans and audits an in-place migration that preserves the existing CloudFormation stack and resource identities. [Skill](skills/sls-to-cdk-migration/SKILL.md)
 - **Commit Changelog** groups Git changes into atomic commits and drafts release notes. [Skill](skills/commit-changelog/SKILL.md)
 
@@ -17,6 +17,8 @@ Install the complete skill folders in [Claude Code, Codex, or Cursor](docs/insta
 Two favorites are my own `jokit-audit` for reviewing finished work and Matt Pocock’s `grill-me` for stress-testing a plan. [grill-me](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md)
 
 ### Basic kit (6 tools)
+
+Use the [Zero Kit prompt](prompts/zero-kit.md) to check an agent’s setup and fill in missing tools.
 
 | Tool | What I use it for | Upstream |
 | --- | --- | --- |
